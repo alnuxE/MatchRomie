@@ -202,6 +202,16 @@ fun TopBarNextStyle(navController: NavController, viewModel: HomeViewModel) {
                         }
                     )
 
+                    // BOTÓN MIS DEPARTAMENTOS
+                    DropdownMenuItem(
+                        text = { Text("Mis Departamentos", fontWeight = FontWeight.Medium) },
+                        leadingIcon = { Icon(Icons.Outlined.Home, contentDescription = null, modifier = Modifier.size(20.dp)) },
+                        onClick = {
+                            showMenu = false
+                            navController.navigate("MisDepartamentos")
+                        }
+                    )
+
                     // BOTÓN CERRAR SESIÓN
                     DropdownMenuItem(
                         text = { Text("Cerrar Sesión", color = Color.Red, fontWeight = FontWeight.Medium) },

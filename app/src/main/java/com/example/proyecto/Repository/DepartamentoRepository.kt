@@ -52,4 +52,39 @@ class DepartamentoRepository {
         }
     }
 
+    suspend fun getDepartamentosByUserId(userId: String): Result<List<DepartamentoModel>> {
+        return try {
+            val snapshot = depCollection
+                .whereEqualTo("userId", userId)
+                .get()
+                .await()
+
+            val departamentos = snapshot.documents.mapNotNull { document ->
+                document.toObject(DepartamentoModel::class.java)
+            }
+
+            Result.success(departamentos)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun updateDepartamento(dep: DepartamentoModel): Result<Boolean> {
+        return try {
+            depCollection.document(dep.id).set(dep).await()
+            Result.success(true)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun deleteDepartamento(depId: String): Result<Boolean> {
+        return try {
+            depCollection.document(depId).delete().await()
+            Result.success(true)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
 }

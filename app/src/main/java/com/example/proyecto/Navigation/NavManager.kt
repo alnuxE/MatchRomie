@@ -10,10 +10,12 @@ import androidx.navigation.navArgument
 import com.example.proyecto.View.DetallesView
 import com.example.proyecto.View.HomeView
 import com.example.proyecto.View.LoginViewModel
+import com.example.proyecto.View.MisDepartamentosView
 import com.example.proyecto.View.RegisterView
 import com.example.proyecto.ViewModel.DetallesViewModel
 import com.example.proyecto.ViewModel.HomeViewModel
 import com.example.proyecto.ViewModel.LoginView
+import com.example.proyecto.ViewModel.MisDepartamentosViewModel
 import com.example.proyecto.ViewModel.RegisterViewModel
 import com.google.firebase.auth.FirebaseAuth
 
@@ -53,6 +55,11 @@ fun NavManager(){
             val viewModel: DetallesViewModel = viewModel()
 
             DetallesView(navController, depId, viewModel)
+        }
+
+        composable("MisDepartamentos") {
+            val misDepartamentosViewModel: MisDepartamentosViewModel = viewModel()
+            MisDepartamentosView(navController, misDepartamentosViewModel)
         }
 
     }
