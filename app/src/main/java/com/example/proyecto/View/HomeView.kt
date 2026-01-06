@@ -52,7 +52,7 @@ fun HomeView(navController: NavController, viewModel: HomeViewModel) {
 
     Scaffold(
         topBar = { TopBarNextStyle(navController, viewModel) },
-        bottomBar = { BottomMenuNextStyle() },
+        bottomBar = { BottomMenuNextStyle(navController) },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { showSheet = true },
@@ -180,9 +180,9 @@ fun TopBarNextStyle(navController: NavController, viewModel: HomeViewModel) {
                         .background(Color.White)
                         .padding(vertical = 8.dp)
                 ) {
-                    // ENCABEZADO: Nombre del usuario
+                    // ENCABEZADO: Email del usuario
                     Text(
-                        text = "Juan Pérez", // Aquí puedes usar viewModel.userName
+                        text = viewModel.getCurrentUserEmail(),
                         modifier = Modifier
                             .padding(horizontal = 16.dp, vertical = 12.dp),
                         fontWeight = FontWeight.Bold,
@@ -198,7 +198,7 @@ fun TopBarNextStyle(navController: NavController, viewModel: HomeViewModel) {
                         leadingIcon = { Icon(Icons.Outlined.AccountCircle, contentDescription = null, modifier = Modifier.size(20.dp)) },
                         onClick = {
                             showMenu = false
-                            // navController.navigate("profile")
+                            navController.navigate("Perfil")
                         }
                     )
 
@@ -518,7 +518,7 @@ fun FeatureTag(icon: ImageVector, text: String) {
 
 
 @Composable
-fun BottomMenuNextStyle() {
+fun BottomMenuNextStyle(navController: NavController) {
     BottomAppBar(
         containerColor = Color.White,
         modifier = Modifier.height(85.dp).border(0.5.dp, Color(0xFFE5E5E5)),
@@ -529,7 +529,9 @@ fun BottomMenuNextStyle() {
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { }) { Icon(Icons.Outlined.AutoAwesome, "Sugerencias") }
+            IconButton(onClick = { navController.navigate("MisDepartamentos") }) { 
+                Icon(Icons.Outlined.List, "Mis Departamentos", tint = Color.Black) 
+            }
             IconButton(onClick = { }) { Icon(Icons.Outlined.ChatBubbleOutline, "Mensajes") }
             Spacer(modifier = Modifier.width(64.dp))
             IconButton(onClick = { }) { Icon(Icons.Outlined.Notifications, "Notificaciones") }

@@ -11,11 +11,13 @@ import com.example.proyecto.View.DetallesView
 import com.example.proyecto.View.HomeView
 import com.example.proyecto.View.LoginViewModel
 import com.example.proyecto.View.MisDepartamentosView
+import com.example.proyecto.View.PerfilView
 import com.example.proyecto.View.RegisterView
 import com.example.proyecto.ViewModel.DetallesViewModel
 import com.example.proyecto.ViewModel.HomeViewModel
 import com.example.proyecto.ViewModel.LoginView
 import com.example.proyecto.ViewModel.MisDepartamentosViewModel
+import com.example.proyecto.ViewModel.PerfilViewModel
 import com.example.proyecto.ViewModel.RegisterViewModel
 import com.google.firebase.auth.FirebaseAuth
 
@@ -60,6 +62,11 @@ fun NavManager(){
         composable("MisDepartamentos") {
             val misDepartamentosViewModel: MisDepartamentosViewModel = viewModel()
             MisDepartamentosView(navController, misDepartamentosViewModel)
+        }
+
+        composable("Perfil") {
+            val perfilViewModel: PerfilViewModel = viewModel()
+            PerfilView(navController, perfilViewModel)
         }
 
     }

@@ -115,4 +115,8 @@ class HomeViewModel : ViewModel() {
             null
         }
     }
+
+    fun getCurrentUserEmail(): String {
+        return authRepository.getCurrentUser()?.email ?: ""
+    }
 }
